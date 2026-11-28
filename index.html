@@ -277,15 +277,6 @@ body.dark-mode .card h3 .emoji { filter: grayscale(100%) brightness(200%); }
 }
 .card h3 .emoji-svg svg { display: block; width: 100%; height: 100%; }
 .badges { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-/* Tech stack: a quiet file extension (.js / .py), pushed to the right of the badge row */
-.stack {
-    margin-left: auto;
-    font-family: 'Consolas', 'Monaco', monospace;
-    font-size: 0.78em;
-    color: var(--summary-color);
-    opacity: 0.75;
-}
-.stack-label { opacity: 0.7; } /* "language:" a step quieter than the value */
 /* Featured: a thin accent ring around the whole card, nothing louder */
 .card.featured { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color) 45%, transparent); }
 body.dark-mode .card.featured[data-status="live"] {
@@ -595,7 +586,6 @@ body.dark-mode .cyber-datawave-svg {
                 <li><strong>Live</strong> - hosted on GitHub Pages or external services. Click Open app to use it. Marked with a coloured edge.</li>
                 <li><strong>Downloadable</strong> - not hosted. Click GitHub to download it. Marked with a grey edge.</li>
                 <li><strong>Availability filter</strong> - show all projects, only live ones, or only downloadable ones.</li>
-                <li><strong>Language</strong> - the main language a project is written in, e.g. <em>language: .js</em>.</li>
             </ul>
         </div>
         <div class="info-box">
@@ -683,12 +673,6 @@ body.dark-mode .cyber-datawave-svg {
 
         const badges = el('div', 'badges');
         badges.appendChild(el('span', 'badge' + (live ? ' live' : ''), live ? 'Live' : 'Downloadable'));
-        if (p.stack) {
-            const stack = el('span', 'stack');
-            stack.appendChild(el('span', 'stack-label', 'language: '));
-            stack.appendChild(document.createTextNode(p.stack));
-            badges.appendChild(stack);
-        }
         card.appendChild(badges);
 
         card.appendChild(el('p', '', p.description));
