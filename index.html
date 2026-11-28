@@ -8,7 +8,10 @@
 <meta property="og:title" content="Mattias Milger - Projects">
 <meta property="og:description" content="Personal project portfolio landing page showcasing web apps and projects by Mattias Milger.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://mattiasmilger.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1e1e1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232d2d30'/%3E%3Cpath d='M5 17c3-8 6-8 9 0s6 8 9 0 3-4 4-3' fill='none' stroke='%232ecc71' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* =====================================================================
    THEME
@@ -30,6 +33,7 @@
     --badge-bg: #e8e8e8;
     --badge-fg: #555555;
     --download-color: #8b949e;
+    --summary-color: #555555;
     --overlay-color: rgba(0, 0, 0, 0.5);
 }
 body.dark-mode {
@@ -45,6 +49,7 @@ body.dark-mode {
     --badge-bg: #3e3e42;
     --badge-fg: #b0bec5;
     --download-color: #8b949e;
+    --summary-color: #b0bec5;
     --overlay-color: rgba(0, 0, 0, 0.7);
 }
 
@@ -52,6 +57,7 @@ body.dark-mode {
    BASE
    ===================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
 
 html, body {
     width: 100%;
@@ -256,10 +262,12 @@ body.dark-mode .card[data-status="live"] {
     box-shadow: 0 4px 16px color-mix(in srgb, var(--accent-color) 20%, transparent);
 }
 .card h3 { margin: 0 0 6px 0; font-size: 1.05em; }
-.card h3 .emoji { 
-    margin-right: 8px; 
-    filter: grayscale(100%) brightness(200%);
+/* Monochrome emoji: light grey on dark cards, dark grey on light cards */
+.card h3 .emoji {
+    margin-right: 8px;
+    filter: grayscale(100%) brightness(0.45);
 }
+body.dark-mode .card h3 .emoji { filter: grayscale(100%) brightness(200%); }
 .card h3 .emoji-svg {
     display: inline-block;
     width: 1.1em;
@@ -268,7 +276,22 @@ body.dark-mode .card[data-status="live"] {
     filter: none;
 }
 .card h3 .emoji-svg svg { display: block; width: 100%; height: 100%; }
-.badges { display: flex; gap: 6px; margin-bottom: 8px; }
+.badges { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+/* Tech stack: a quiet file extension (.js / .py), pushed to the right of the badge row */
+.stack {
+    margin-left: auto;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.78em;
+    color: var(--summary-color);
+    opacity: 0.75;
+}
+.stack-label { opacity: 0.7; } /* "language:" a step quieter than the value */
+/* Featured: a thin accent ring around the whole card, nothing louder */
+.card.featured { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color) 45%, transparent); }
+body.dark-mode .card.featured[data-status="live"] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color) 45%, transparent),
+                0 2px 14px color-mix(in srgb, var(--accent-color) 18%, transparent);
+}
 .badge {
     font-size: 0.75em;
     padding: 2px 8px;
@@ -484,8 +507,10 @@ body.dark-mode .cyber-datawave-svg {
    END CYBERPUNK EFFECT
    ===================================================================== */
 </style>
-<script src="/_aistudio-iframe.js?v=6634132a"></script></head>
+</head>
 <body class="dark-mode">
+<!-- Apply a saved light theme before anything paints (avoids a dark flash) -->
+<script>try { if (localStorage.getItem('portfolio_theme') === 'light') document.body.classList.remove('dark-mode'); } catch (e) {}</script>
 
 <div class="container">
     <h1><a href="https://github.com/MattiasMilger" target="_blank" rel="noopener noreferrer">Mattias Milger</a></h1>
@@ -510,7 +535,7 @@ body.dark-mode .cyber-datawave-svg {
          ===================================================================== -->
 
     <div class="header-controls">
-        <button id="btn-toggle-theme" class="control-button" type="button">◐</button>
+        <button id="btn-toggle-theme" class="control-button" type="button" aria-label="Toggle dark and light theme">◐</button>
         <button id="btn-info" class="control-button" type="button">Info</button>
     </div>
 
@@ -570,12 +595,13 @@ body.dark-mode .cyber-datawave-svg {
                 <li><strong>Live</strong> - hosted on GitHub Pages or external services. Click Open app to use it. Marked with a coloured edge.</li>
                 <li><strong>Downloadable</strong> - not hosted. Click GitHub to download it. Marked with a grey edge.</li>
                 <li><strong>Availability filter</strong> - show all projects, only live ones, or only downloadable ones.</li>
+                <li><strong>Language</strong> - the main language a project is written in, e.g. <em>language: .js</em>.</li>
             </ul>
         </div>
         <div class="info-box">
             <h4>Arranging sections and items</h4>
             <ul>
-                <li><strong>Move a section</strong> - click and drag vertically on any category header (or card) to move the entire category up or down. When targeting the category directly, it displays the green dashed outline.</li>
+                <li><strong>Move a section</strong> - click and drag vertically on any category header (or card) to move the entire category up or down. When targeting the category directly, it displays a dashed outline.</li>
                 <li><strong>Move an item</strong> - click and drag any card horizontally or vertically to reorder projects within their category (or vertically across categories). When targeting an item, only that card receives the outline—the whole category does not get outlined.</li>
                 <li><strong>Reset order</strong> - the small button at the bottom restores the default order of both sections and items.</li>
             </ul>
@@ -597,95 +623,11 @@ body.dark-mode .cyber-datawave-svg {
     </div>
 </div>
 
+<script src="projects.js"></script>
 <script>
 (() => {
-    /* =================================================================
-       PROJECTS  -  THE ONLY PART YOU NORMALLY NEED TO EDIT
-       ================================================================= */
-    const PROJECTS = [
-        // --- Learning ---
-        {
-            category: 'Learning',
-            emoji: '💡',
-            name: 'Flashcards',
-            description: 'Study with spaced repetition. Imports decks from .txt and Anki exports.',
-            app: 'https://mattiasmilger.github.io/Web-Flashcards-by-Mattias/',
-            repo: 'https://github.com/MattiasMilger/Web-Flashcards-by-Mattias'
-        },
-        {
-            category: 'Learning',
-            emoji: '📡',
-            name: 'News Feed',
-            description: 'An RSS reader that combines several sources per category, with search.',
-            app: 'https://mattiasmilger.github.io/Web-News-Feed-by-Mattias/',
-            repo: 'https://github.com/MattiasMilger/Web-News-Feed-by-Mattias'
-        },
-
-        // --- IT ---
-        {
-            category: 'IT',
-            emoji: '🔒',
-            name: 'Password Generator',
-            description: 'Strong passwords with set counts of digits, capitals and punctuation, plus a pronounceable mode.',
-            app: 'https://mattiasmilger.github.io/Web-Password-Generator-by-Mattias/',
-            repo: 'https://github.com/MattiasMilger/Web-Password-Generator-by-Mattias'
-        },
-        {
-            category: 'IT',
-            emoji: '✏️',
-            name: 'Image Editor',
-            description: 'Annotate screenshots with arrows, boxes and text, and censor sensitive areas. Made for guides.',
-            app: 'https://mattiasmilger.github.io/Web-Image-Editor-by-Mattias/',
-            repo: 'https://github.com/MattiasMilger/Web-Image-Editor-by-Mattias'
-        },
-        {
-            category: 'IT',
-            emoji: '⇋',
-            name: 'Local Upload Server',
-            description: 'Send files from your phone to your PC over Wi-Fi. Passcode protected, local network only.',
-            app: null,
-            repo: 'https://github.com/MattiasMilger/Local-Upload-Server'
-        },
-        {
-            category: 'IT',
-            emoji: '🌐',
-            name: 'Network Manager',
-            description: 'An inventory of the hosts and servers in your home or lab network. Quick links to web interfaces.',
-            app: 'https://mattiasmilger.github.io/Web-Network-Manager-by-Mattias/',
-            repo: 'https://github.com/MattiasMilger/Web-Network-Manager-by-Mattias'
-        },
-
-        // --- Games ---
-        {
-            category: 'Games',
-            iconSvg: '<path d="M5 3c0 4 1 6 3 7"/><path d="M19 3c0 4-1 6-3 7"/><path d="M8 10h8l1 5-5 6-5-6z"/><path d="M10 14h.01"/><path d="M14 14h.01"/>',
-            name: 'Väsenväktaren',
-            description: 'A turn-based creature collection game built on Swedish folklore.',
-            app: 'https://mattiasmilger.github.io/Vasenvaktaren/',
-            repo: 'https://github.com/MattiasMilger/Vasenvaktaren'
-        },
-
-
-        // --- AI ---
-        {
-            category: 'AI',
-            emoji: '∿',
-            name: 'AI Portfolio Optimizer',
-            description: 'Reads your stocks, fetches live prices and gets sell, buy and hold advice from Gemini.',
-            app: null,
-            repo: 'https://github.com/MattiasMilger/AI-Portfolio-Optimizer'
-        },
-
-        // --- Creative ---
-        {
-            category: 'Creative',
-            emoji: '♫',
-            name: 'Reine M (Spotify)',
-            description: 'My music artist page where I release original music.',
-            app: 'http://open.spotify.com/artist/4ZPJozo56gnUzwzCw2lrrM',
-            repo: null
-        }
-    ];
+    /* Project data lives in projects.js (single source of truth). */
+    const PROJECTS = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
 
     /* =================================================================
        Everything below turns the list above into the page.
@@ -721,7 +663,7 @@ body.dark-mode .cyber-datawave-svg {
     function buildCard(p) {
         const live = Boolean(p.app);
 
-        const card = el('article', 'card');
+        const card = el('article', 'card' + (p.featured ? ' featured' : ''));
         card.dataset.status = live ? 'live' : 'download';
         card.dataset.name = p.name;
 
@@ -741,6 +683,12 @@ body.dark-mode .cyber-datawave-svg {
 
         const badges = el('div', 'badges');
         badges.appendChild(el('span', 'badge' + (live ? ' live' : ''), live ? 'Live' : 'Downloadable'));
+        if (p.stack) {
+            const stack = el('span', 'stack');
+            stack.appendChild(el('span', 'stack-label', 'language: '));
+            stack.appendChild(document.createTextNode(p.stack));
+            badges.appendChild(stack);
+        }
         card.appendChild(badges);
 
         card.appendChild(el('p', '', p.description));
@@ -1088,15 +1036,20 @@ body.dark-mode .cyber-datawave-svg {
         if (closeBtnBottom) closeBtnBottom.addEventListener('click', close);
         modal.addEventListener('click', e => { if (e.target === modal) close(); });
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && !modal.classList.contains('hidden')) close();
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') { close(); return; }
+            // Keep Tab focus inside the open modal
+            if (e.key === 'Tab') {
+                const focusables = [...modal.querySelectorAll('button, a[href]')];
+                const first = focusables[0], last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            }
         });
     }
 
     function initTheme() {
-        try {
-            if (localStorage.getItem(THEME_KEY) === 'light') document.body.classList.remove('dark-mode');
-        } catch (e) {}
-
+        // The saved theme is already applied by the inline script at the top of <body>.
         document.getElementById('btn-toggle-theme').addEventListener('click', () => {
             const dark = document.body.classList.toggle('dark-mode');
             try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {}
@@ -1213,10 +1166,19 @@ body.dark-mode .cyber-datawave-svg {
             botW2.setAttribute('d', bPath2);
             botW3.setAttribute('d', bPath3);
 
-            requestAnimationFrame(animate);
+            frame = running ? requestAnimationFrame(animate) : 0;
         }
 
-        animate();
+        /* Only animate while at least one wave is on screen (saves battery).
+           Browsers already pause requestAnimationFrame in hidden tabs. */
+        let frame = 0, running = false;
+        const onScreen = new Set();
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target));
+            running = onScreen.size > 0;
+            if (running && !frame) frame = requestAnimationFrame(animate);
+        });
+        document.querySelectorAll('.cyber-datawave-wrap').forEach(w => io.observe(w));
     }
     /* =====================================================================
        END CYBERPUNK EFFECT JS
